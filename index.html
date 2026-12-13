@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#101116">
     <meta name="description" content="ButterflyEffects is a free game color tool with room to push your look up to 300%.">
+    <link rel="icon" type="image/png" href="assets/butterfly-effects-256.png">
     <title>ButterflyEffects — See your games differently</title>
     <style>
       :root {
@@ -40,15 +41,13 @@
       .nav { height: 100%; display: flex; align-items: center; justify-content: space-between; }
       .brand { display: inline-flex; gap: 11px; align-items: center; font-weight: 720; letter-spacing: -.035em; }
       .brand-icon {
-        width: 30px; height: 30px; display: grid; place-items: center; border-radius: 9px;
-        background: linear-gradient(145deg, #869aff, #6757d9);
-        box-shadow: 0 0 24px rgba(111, 121, 255, .24);
+        width: 32px; height: 32px; display: block; border-radius: 9px;
       }
-      .brand-icon svg { width: 21px; height: 21px; }
+      .brand-icon img { display: block; width: 100%; height: 100%; border-radius: inherit; }
       .nav-links { display: flex; align-items: center; gap: 29px; color: #b7b8c2; font-size: 13px; }
       .nav-links a:hover { color: white; }
       .nav-cta { padding: 10px 15px; border: 1px solid var(--line); border-radius: 9px; color: var(--text) !important; }
-      .hero { display: grid; grid-template-columns: 1fr .91fr; align-items: center; gap: 50px; padding-block: 88px 94px; }
+      .hero { display: grid; grid-template-columns: 1fr .8fr; align-items: center; gap: 50px; padding-block: 88px 94px; }
       .eyebrow {
         display: inline-flex; align-items: center; gap: 8px; padding: 7px 10px;
         border: 1px solid rgba(153, 143, 255, .2); border-radius: 99px;
@@ -66,42 +65,10 @@
       .button-secondary { border: 1px solid var(--line); color: #e7e6ef; }
       .hero-note { display: flex; gap: 8px; align-items: center; margin-top: 18px; color: #777b89; font-size: 11px; }
       .hero-note svg { color: var(--mint); }
-
-      .demo-wrap { position: relative; }
-      .demo-glow { position: absolute; inset: 12% -4% -4%; z-index: -1; border-radius: 30px; background: rgba(103, 116, 255, .18); filter: blur(55px); }
-      .demo {
-        overflow: hidden; border: 1px solid rgba(255,255,255,.12); border-radius: 15px;
-        background: linear-gradient(145deg, #1d2029, #15171e 74%); box-shadow: 0 28px 90px rgba(0,0,0,.4);
-      }
-      .demo-titlebar { display: flex; align-items: center; justify-content: space-between; height: 48px; padding: 0 16px; border-bottom: 1px solid var(--line); color: #aeb1bd; font-size: 11px; }
-      .titlebar-brand { display: flex; align-items: center; gap: 8px; }
-      .titlebar-mark { width: 17px; height: 17px; border-radius: 5px; background: linear-gradient(145deg, #879bff, #6758dc); }
-      .window-dots { display: flex; gap: 5px; }
-      .window-dots i { width: 6px; height: 6px; border-radius: 50%; background: #50525d; }
-      .preview {
-        position: relative; display: flex; min-height: 192px; align-items: end; overflow: hidden;
-        padding: 16px; isolation: isolate;
-        background: linear-gradient(180deg, rgba(10,12,24,.02) 28%, rgba(11,12,21,.78)), linear-gradient(133deg, #363660 0%, #555b9a 38%, #628d9a 70%, #b38a84 100%);
-        transition: filter .2s ease;
-      }
-      .preview::before { content: ""; position: absolute; z-index: -1; width: 190px; height: 190px; right: 12%; top: -55px; border-radius: 50%; background: #c7bcff; opacity: .7; filter: blur(2px); }
-      .preview::after { content: ""; position: absolute; z-index: -1; inset: 43% -10% -30%; background: linear-gradient(165deg, transparent 4%, rgba(18,30,44,.48) 5%, rgba(56,74,92,.85) 41%, #1a2028 42%); transform: rotate(-4deg); }
-      .mountain { position: absolute; z-index: -1; bottom: 28px; left: 0; width: 67%; height: 90px; background: linear-gradient(140deg, #7581ac, #3c526e); clip-path: polygon(0 100%, 28% 22%, 44% 64%, 64% 0, 100% 100%); opacity: .75; }
-      .preview-label { color: white; font-size: 10px; font-weight: 600; text-shadow: 0 1px 5px #111; }
-      .control-panel { padding: 17px 18px 18px; }
-      .panel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-      .panel-head strong { font-size: 12px; font-weight: 640; }
-      .live { display: flex; align-items: center; gap: 6px; color: #96e5c8; font-size: 10px; }
-      .live i { width: 5px; height: 5px; border-radius: 50%; background: #7ce0bb; }
-      .slider-row { display: flex; justify-content: space-between; align-items: center; color: #b9bbc6; font-size: 10px; }
-      .slider-value { min-width: 42px; color: #c6baff; text-align: right; font-weight: 680; }
-      input[type="range"] { width: 100%; height: 4px; margin: 12px 0 8px; appearance: none; border-radius: 5px; background: linear-gradient(90deg, #9e8dff 0%, #747df4 40%, #383a49 40%); cursor: pointer; }
-      input[type="range"]::-webkit-slider-thumb { width: 14px; height: 14px; appearance: none; border: 3px solid #e8e4ff; border-radius: 50%; background: #8d83ff; box-shadow: 0 0 12px rgba(151,133,255,.55); }
-      input[type="range"]::-moz-range-thumb { width: 10px; height: 10px; border: 3px solid #e8e4ff; border-radius: 50%; background: #8d83ff; box-shadow: 0 0 12px rgba(151,133,255,.55); }
-      .range-ends { display: flex; justify-content: space-between; color: #747784; font-size: 9px; }
-      .control-chips { display: flex; gap: 7px; margin-top: 17px; }
-      .chip { padding: 7px 9px; border: 1px solid var(--line); border-radius: 7px; color: #aeb0bb; font-size: 9px; }
-      .chip.active { border-color: rgba(157, 145, 255, .32); background: rgba(139, 125, 255, .11); color: #c9c1ff; }
+      .hero-art { position: relative; display: grid; min-height: 300px; place-items: center; }
+      .hero-art::before { content: ""; position: absolute; width: 75%; aspect-ratio: 1; border-radius: 50%; background: rgba(255, 117, 129, .13); filter: blur(55px); }
+      .app-icon { position: relative; width: min(250px, 78%); aspect-ratio: 1; border-radius: 23%; box-shadow: 0 26px 75px rgba(255, 104, 130, .14); }
+      .app-platform { position: absolute; bottom: 0; padding: 8px 12px; border: 1px solid var(--line); border-radius: 99px; background: rgba(255,255,255,.04); color: #bcbec9; font-size: 10px; }
 
       .proof { padding: 23px 0; border-top: 1px solid rgba(255,255,255,.06); border-bottom: 1px solid rgba(255,255,255,.06); }
       .proof-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
@@ -138,12 +105,12 @@
       .footer-inner { display: flex; justify-content: space-between; gap: 18px; align-items: center; }
       .footer .brand { color: #c9c8d2; font-size: 12px; }
       .footer .brand-icon { width: 22px; height: 22px; border-radius: 6px; }
-      .footer .brand-icon svg { width: 16px; height: 16px; }
 
       @media (max-width: 800px) {
         .hero { grid-template-columns: 1fr; gap: 48px; padding-block: 67px 71px; }
         .hero-copy { max-width: 560px; }
-        .demo-wrap { width: min(520px, 100%); margin-inline: auto; }
+        .hero-art { min-height: 270px; }
+        .app-icon { width: min(220px, 68%); }
         .feature-grid { grid-template-columns: 1fr 1fr; }
         .free-band { grid-template-columns: 1fr; gap: 27px; }
         .faq { grid-template-columns: 1fr; gap: 12px; }
@@ -179,19 +146,14 @@
     <header class="topbar">
       <nav class="nav wrap" aria-label="Main navigation">
         <a class="brand" href="#" aria-label="ButterflyEffects home">
-          <span class="brand-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none">
-              <path d="M11.5 11.6C8.6 6.1 3.6 6.3 3.5 9.5c-.1 2.4 3.1 3.4 8 2.1Zm1 0c2.9-5.5 7.9-5.3 8-2.1.1 2.4-3.1 3.4-8 2.1ZM11.5 12.4c-2.9 5.5-7.9 5.3-8 2.1-.1-2.4 3.1-3.4 8-2.1Zm1 0c2.9 5.5 7.9 5.3 8 2.1.1-2.4-3.1-3.4-8-2.1Z" fill="#17182A"/>
-              <circle cx="12" cy="12" r="1.5" fill="#D8D2FF"/>
-            </svg>
-          </span>
+          <img class="brand-icon" src="assets/butterfly-effects-256.png" alt="">
           <span>butterflyeffects</span>
         </a>
         <div class="nav-links">
           <a href="#features">Features</a>
           <a href="#about">About</a>
           <a href="#faq">FAQ</a>
-          <a class="nav-cta" href="#features">Take a look <span aria-hidden="true">↗</span></a>
+          <a class="nav-cta" href="https://github.com/zlawglemmeeat/butterflyeffects-site/releases/latest/download/ButterflyEffects.exe">Download <span aria-hidden="true">↗</span></a>
         </div>
       </nav>
     </header>
@@ -201,10 +163,10 @@
         <div>
           <span class="eyebrow"><span class="eyebrow-dot"></span> A fresh take on game color</span>
           <h1>Make your games feel <span class="gradient-text">more you.</span></h1>
-          <p class="hero-copy">Meet ButterflyEffects: a free color-tuning concept for players who want to shape the look of their games, with intensity controls reaching up to 300%.</p>
+          <p class="hero-copy">Meet ButterflyEffects: a free color-tuning app for players who want to shape the look of their games, with intensity controls reaching up to 300%.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#demo">Try the color preview <span aria-hidden="true">↓</span></a>
-            <a class="button button-secondary" href="#features">See what it's about</a>
+            <a class="button button-primary" href="https://github.com/zlawglemmeeat/butterflyeffects-site/releases/latest/download/ButterflyEffects.exe">Download for Windows <span aria-hidden="true">↓</span></a>
+            <a class="button button-secondary" href="#features">Explore features</a>
           </div>
           <div class="hero-note">
             <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3.3 8.2 3 3 6.4-6.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -212,33 +174,15 @@
           </div>
         </div>
 
-        <div class="demo-wrap" id="demo">
-          <div class="demo-glow"></div>
-          <div class="demo" aria-label="Interactive color intensity preview">
-            <div class="demo-titlebar">
-              <div class="titlebar-brand"><span class="titlebar-mark"></span> ButterflyEffects <span style="color:#777a86">/ Preview</span></div>
-              <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-            </div>
-            <div class="preview" id="game-preview">
-              <span class="mountain" aria-hidden="true"></span>
-              <span class="preview-label">COLOR PREVIEW · CONCEPT</span>
-            </div>
-            <div class="control-panel">
-              <div class="panel-head"><strong>Color intensity</strong><span class="live"><i></i> Live preview</span></div>
-              <div class="slider-row"><label for="intensity">Color boost</label><output class="slider-value" id="intensity-value" for="intensity">100%</output></div>
-              <input id="intensity" type="range" min="0" max="300" value="100" aria-label="Color intensity, from 0 to 300 percent">
-              <div class="range-ends"><span>0%</span><span>300%</span></div>
-              <div class="control-chips" aria-label="Example color controls">
-                <span class="chip active">Vibrance</span><span class="chip">Contrast</span><span class="chip">Warmth</span>
-              </div>
-            </div>
-          </div>
+        <div class="hero-art" aria-label="ButterflyEffects for Windows">
+          <img class="app-icon" src="assets/butterfly-effects-256.png" alt="ButterflyEffects app icon">
+          <span class="app-platform">Available for Windows</span>
         </div>
       </section>
 
       <div class="proof">
         <div class="proof-inner wrap">
-          <span class="proof-intro">The idea, at a glance</span>
+          <span class="proof-intro">Made for your game setup</span>
           <span class="proof-item"><b>300%</b> intensity range</span>
           <span class="proof-item"><b>$0</b> intended price</span>
           <span class="proof-item"><b>∞</b> room to find your look</span>
@@ -294,11 +238,11 @@
         <div class="faq-list">
           <details>
             <summary>Is ButterflyEffects free?</summary>
-            <p>Yes. ButterflyEffects is intended to be 100% free. This page describes the project's goal; check back for availability and release details.</p>
+            <p>Yes. ButterflyEffects is intended to be 100% free. Use the Windows download button above to get the current build.</p>
           </details>
           <details>
             <summary>What does “up to 300%” mean?</summary>
-            <p>It describes the planned range for color intensity controls. The on-page slider is an illustrative preview, not the software itself.</p>
+            <p>It describes the color-intensity range in ButterflyEffects. Results depend on the game, hardware, and display.</p>
           </details>
           <details>
             <summary>Will it work with every game and setup?</summary>
@@ -315,31 +259,15 @@
     <footer class="footer">
       <div class="footer-inner wrap">
         <a class="brand" href="#" aria-label="ButterflyEffects home">
-          <span class="brand-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none"><path d="M11.5 11.6C8.6 6.1 3.6 6.3 3.5 9.5c-.1 2.4 3.1 3.4 8 2.1Zm1 0c2.9-5.5 7.9-5.3 8-2.1.1 2.4-3.1 3.4-8 2.1ZM11.5 12.4c-2.9 5.5-7.9 5.3-8 2.1-.1-2.4 3.1-3.4 8-2.1Zm1 0c2.9 5.5 7.9 5.3 8 2.1.1-2.4-3.1-3.4-8-2.1Z" fill="#17182A"/><circle cx="12" cy="12" r="1.5" fill="#D8D2FF"/></svg>
-          </span>
+          <img class="brand-icon" src="assets/butterfly-effects-256.png" alt="">
           <span>butterflyeffects</span>
         </a>
-        <span>A color-control concept for players. No affiliation with other graphics software.</span>
+        <span>A color-control tool for players. No affiliation with other graphics software.</span>
         <span>© <span id="year"></span> ButterflyEffects</span>
       </div>
     </footer>
     <script>
-      const slider = document.querySelector("#intensity");
-      const value = document.querySelector("#intensity-value");
-      const preview = document.querySelector("#game-preview");
-
-      function updatePreview() {
-        const intensity = Number(slider.value);
-        value.value = `${intensity}%`;
-        value.textContent = `${intensity}%`;
-        slider.style.background = `linear-gradient(90deg, #9e8dff 0%, #747df4 ${intensity / 3}%, #383a49 ${intensity / 3}%)`;
-        preview.style.filter = `saturate(${intensity / 100})`;
-      }
-
-      slider.addEventListener("input", updatePreview);
       document.querySelector("#year").textContent = new Date().getFullYear();
-      updatePreview();
     </script>
   </body>
 </html>

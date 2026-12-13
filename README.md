@@ -1,4 +1,6 @@
 # ButterflyEffects site
 
-A responsive, single-page landing site for ButterflyEffects. Open `index.html` in a browser to preview it; the color-intensity slider is an illustrative UI demo, not the app itself.
+A responsive, single-page landing site for ButterflyEffects. Open `index.html` in a browser to preview it. The Windows download button links to the latest GitHub release.
+
+The app icon is in `assets/butterfly-effects-256.png`.
 Landing page for ButterflyEffects, a game color customization app
